@@ -1,7 +1,10 @@
 ﻿Console.WriteLine("Exercício 1 - Soma");
 ExercicioSoma();
 
-static int Somar(List<int> numeros)
+Console.WriteLine("Exercício 2 - Contar Palavras");
+ExercicioContarPalavra();
+
+static int SomarLista(List<int> numeros)
 {
     int soma = 0;
     foreach (int n in numeros)
@@ -14,7 +17,7 @@ static int Somar(List<int> numeros)
 static void ExercicioSoma()
 {
     List<int> lista = new() { 5, -5 };
-    int resultado = Somar(lista);
+    int resultado = SomarLista(lista);
     int qtd = lista.Count;
     if (qtd == 0)
     {
@@ -27,3 +30,7 @@ static void ExercicioSoma()
     }
 }
 
+static void ExercicioContarPalavra()
+{
+    
+}
