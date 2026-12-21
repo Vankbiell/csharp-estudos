@@ -2,7 +2,9 @@
 //ExercicioSoma();
 
 Console.WriteLine("Exercício 2 - Contar Palavras");
-ExercicioContarPalavra("Todo dia vejo que posso ser melhor do que ontem");
+Console.WriteLine("Digite sua frase aqui:");
+string frase = Console.ReadLine() ?? "";
+Console.WriteLine($"A quantidade de palvras é: {ExercicioContarPalavra(frase)}");
 
 static int SomarLista(List<int> numeros)
 {
@@ -30,9 +32,9 @@ static void ExercicioSoma()
     }
 }
 
-static void ExercicioContarPalavra(string frase)
+
+static int ExercicioContarPalavra(string frase)
 {
-    Console.WriteLine(frase);
     List<string> palavras = new();
     string palavraAtual = "";
     foreach (char f in frase)
@@ -46,7 +48,12 @@ static void ExercicioContarPalavra(string frase)
             palavras.Add(palavraAtual);
             palavraAtual = "";
         }
-        Console.WriteLine(palavraAtual);
     }
+    if (palavraAtual != "")
+    {
+        palavras.Add(palavraAtual);
+    }
+    int qtd = palavras.Count;
+    return qtd;
 }
 
