@@ -1,9 +1,27 @@
-﻿Estoque estoque = new();
+﻿// Instâciação da classe Estoque
+Estoque estoque = new();
 estoque.Adicionar(new Produto("Caneta", 2.50m, 100));
 estoque.Adicionar(new Produto("Caderno", 29.90m, 20));
 estoque.Adicionar(new Produto("Lápis", 2.00m, 150));
 
+// Metôdo para listar os produtos na lista
 foreach (Produto p in estoque.Listar())
 {
     Console.WriteLine($"{p.Nome} - {p.Preco:C} - {p.Quantidade}");
+}
+
+// Metôdo para calacular o total em estoque
+Console.WriteLine($"O valor total em estoque é: {estoque.ValorTotalEmEstoque():C}");
+
+// Metôdo para busca de produtos pelo nome
+Console.WriteLine("Informe qual é o nome do produto que quer pesquisar:");
+string nomeBusca = Console.ReadLine() ?? "";
+Produto? encontrado = estoque.BuscarPorNome(nomeBusca);
+if (encontrado is null)
+{
+    Console.WriteLine("Produto não encontrado.");
+}
+else
+{
+    Console.WriteLine($"{encontrado.Nome} - {encontrado.Preco:C} - {encontrado.Quantidade}");
 }

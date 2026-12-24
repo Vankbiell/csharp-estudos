@@ -9,4 +9,25 @@ public class Estoque
     {
         return _produtos;
     }
+    public decimal ValorTotalEmEstoque()
+    {
+        decimal total = 0;
+        foreach (Produto p in _produtos)
+        {
+            total += (p.Preco * p.Quantidade);
+        }
+        return total;
+    }
+
+    public Produto? BuscarPorNome(string nomeBusca)
+    {
+        foreach (Produto p in _produtos)
+        {
+            if (string.Equals(nomeBusca,p.Nome, StringComparison.OrdinalIgnoreCase))
+            {
+                return p;
+            }
+        }
+        return null;
+    }
 }
