@@ -2,13 +2,14 @@
 public class ProdutoPerecivel : Produto
 {
     // Informo/ atribuo validade a produto precivél
-    public DateOnly Validade{ get; set; }
+    public DateOnly Validade { get; set; }
 
-    public ProdutoPerecivel(string nome, decimal preco, int quantidade, DateOnly validade) : base(nome, preco, quantidade){
+    public ProdutoPerecivel(string nome, decimal preco, int quantidade, DateOnly validade) : base(nome, preco, quantidade)
+    {
         Validade = validade;
     }
-    public bool EstaVencida()
+    public bool EstaVencido()
     {
-        return true;
+        return Validade >= DateOnly.FromDateTime(DateTime.Now);
     }
 }
