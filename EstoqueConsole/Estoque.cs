@@ -33,14 +33,14 @@ public class Estoque
 
     public bool Remover(string nomeRemover)
     {
-        foreach (Produto p in _produtos)
+        for (int i = 0; i < _produtos.Count; i++)
         {
-            if (nomeRemover == p.Nome)
+            if (string.Equals(nomeRemover,_produtos[i].Nome, StringComparison.OrdinalIgnoreCase))
             {
-                _produtos.RemoveAt();
+                _produtos.RemoveAt(i);
                 return true;
             }
-            return false;
         }
+        return false;
     }
 }

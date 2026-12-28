@@ -26,5 +26,22 @@ else
     Console.WriteLine($"{encontrado.Nome} - {encontrado.Preco:C} - {encontrado.Quantidade}");
 }
 
+Console.WriteLine("Informe um produto para remover:");
 string nomeRemover = Console.ReadLine() ?? "";
-estoque.Remover(nomeRemover);
+bool resbool = estoque.Remover(nomeRemover);
+
+if (resbool == true)
+{
+    Console.WriteLine("Produto removido");
+}
+else
+{
+    Console.WriteLine("Produto não removido");
+}
+
+
+Console.WriteLine("Sua lista atualizada");
+foreach (Produto p in estoque.Listar())
+{
+    Console.WriteLine($"{p.Nome} - {p.Preco:C} - {p.Quantidade}");
+}
