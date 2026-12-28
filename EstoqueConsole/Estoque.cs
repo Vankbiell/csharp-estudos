@@ -30,4 +30,17 @@ public class Estoque
         }
         return null;
     }
+
+    public bool Remover(string nomeRemover)
+    {
+        foreach (Produto p in _produtos)
+        {
+            if (nomeRemover == p.Nome)
+            {
+                _produtos.RemoveAt();
+                return true;
+            }
+            return false;
+        }
+    }
 }

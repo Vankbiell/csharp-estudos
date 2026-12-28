@@ -25,3 +25,6 @@ else
 {
     Console.WriteLine($"{encontrado.Nome} - {encontrado.Preco:C} - {encontrado.Quantidade}");
 }
+
+string nomeRemover = Console.ReadLine() ?? "";
+estoque.Remover(nomeRemover);
