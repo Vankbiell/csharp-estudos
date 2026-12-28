@@ -36,12 +36,27 @@ if (resbool == true)
 }
 else
 {
-    Console.WriteLine("Produto não removido");
+    Console.WriteLine("Produto não removido \n");
 }
 
 
-Console.WriteLine("Sua lista atualizada");
+Console.WriteLine("Sua lista atualizada \n");
 foreach (Produto p in estoque.Listar())
 {
     Console.WriteLine($"{p.Nome} - {p.Preco:C} - {p.Quantidade}");
+}
+
+estoque.Adicionar(new ProdutoPerecivel("Leite", 8.90m, 20, new DateOnly(2026, 12, 31)));
+estoque.Adicionar(new ProdutoPerecivel("Iogurte", 6.50m, 50, new DateOnly(2027, 06, 26)));
+
+Console.WriteLine("\nSua lista atualizada");
+foreach (Produto p in estoque.Listar())
+{
+    if (p is ProdutoPerecivel perecivel){
+        Console.WriteLine($"{perecivel.Nome} - {perecivel.Preco:C} - {perecivel.Quantidade} - {perecivel.Validade}");  
+    }
+    else
+    {
+         Console.WriteLine($"{p.Nome} - {p.Preco:C} - {p.Quantidade}");
+    }
 }
